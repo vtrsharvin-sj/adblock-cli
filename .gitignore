@@ -1,0 +1,3 @@
+/target
+build_*.txt
+do_build.ps1

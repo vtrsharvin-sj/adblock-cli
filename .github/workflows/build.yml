@@ -1,0 +1,57 @@
+name: Build Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Windows EXE
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu
+
+      - name: Install MinGW-w64
+        run: |
+          winget install --id BrechtSanders.WinLibs.POSIX.UCRT -e --accept-package-agreements --accept-source-agreements
+          $mingwPath = (Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\BrechtSanders*" -Recurse -Filter "gcc.exe" | Select-Object -First 1).DirectoryName
+          echo "$mingwPath" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+        shell: pwsh
+
+      - name: Build
+        run: cargo build --release
+        env:
+          CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER: gcc
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: adblock-windows-x64
+          path: target/x86_64-pc-windows-gnu/release/adblock.exe
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: target/x86_64-pc-windows-gnu/release/adblock.exe
+          name: AdBlock CLI ${{ github.ref_name }}
+          body: |
+            ## AdBlock CLI ${{ github.ref_name }}
+
+            System-wide ad blocker for Windows — blocks ads in every app.
+
+            ### Installation
+            1. Download `adblock.exe`
+            2. Right-click → Run as administrator
+            3. Run: `adblock enable`
+
+            See [README](README.md) for full usage.
