@@ -33,6 +33,7 @@ if errorlevel 1 (
 
 echo.
 echo AdBlock CLI installed to "%INSTALL_DIR%".
-echo Open a new Command Prompt as Administrator, then run: adblock enable
+echo Open a new Command Prompt, then run: adblock enable
+echo Approve the Windows Administrator prompt when it appears.
 echo You can now run adblock from any folder.
 pause

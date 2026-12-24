@@ -57,6 +57,6 @@ jobs:
             ### Installation
             1. Download `adblock.exe` and `install.bat` into the same folder.
             2. Run `install.bat` to install AdBlock and add it to your user PATH.
-            3. Open a new Command Prompt as administrator and run `adblock enable`.
+            3. Open a new Command Prompt and run `adblock enable`; approve the Windows Administrator prompt.
 
             See [README](README.md) for full usage.

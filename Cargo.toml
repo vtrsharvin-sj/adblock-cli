@@ -1,6 +1,6 @@
 [package]
 name = "adblock"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 description = "System-wide ad blocker via hosts file — blocks ads in all apps"
 authors = ["AdBlock CLI"]

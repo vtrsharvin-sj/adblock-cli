@@ -35,7 +35,7 @@ Run `install.bat`. It copies `adblock.exe` to your user programs folder and adds
 
 ### Commands
 
-> **Run Command Prompt as Administrator** for `enable`, `disable`, and `update` (these modify the Windows hosts file).
+`enable`, `disable`, and `update` modify the protected Windows hosts file. AdBlock automatically asks Windows for Administrator permission when needed; approve the UAC prompt to continue.
 
 ```bat
 adblock enable    rem Download blocklists and enable blocking
