@@ -23,21 +23,25 @@ Combined: **~200,000+ domains** blocked.
 
 ## Download
 
-Grab the latest `adblock.exe` from the [Releases](../../releases) page.
+Download both `adblock.exe` and `install.bat` from the [Releases](../../releases) page into the same folder.
 
 ---
 
 ## Usage
 
-> **Requires running as Administrator** (to write the hosts file).
+### Install
 
-Right-click `adblock.exe` → **Run as administrator**, or open an elevated terminal:
+Run `install.bat`. It copies `adblock.exe` to your user programs folder and adds that folder to your user `PATH` automatically—no manual PATH setup required. Open a new Command Prompt after installation so Windows picks up the updated PATH.
 
-```
-adblock enable    # Download blocklists and enable blocking
-adblock disable   # Remove blocking, restore original hosts
-adblock update    # Re-download latest blocklists
-adblock status    # Show whether blocking is active and how many domains
+### Commands
+
+> **Run Command Prompt as Administrator** for `enable`, `disable`, and `update` (these modify the Windows hosts file).
+
+```bat
+adblock enable    rem Download blocklists and enable blocking
+adblock disable   rem Remove blocking, restore original hosts
+adblock update    rem Re-download blocklists
+adblock status    rem Show blocking status and domain count
 ```
 
 ### First time
@@ -81,7 +85,7 @@ cargo build --release
 - **Backup:** Your original hosts file is backed up to `hosts.adblock.bak` before any changes.
 - **DNS flush:** `ipconfig /flushdns` runs automatically after enable/disable.
 - **No internet required after first run:** Use `adblock update` only when you want fresh lists.
-- **GitHub Actions:** A `build.yml` workflow is included so every push produces a release `.exe` automatically.
+- **GitHub Actions:** Publishing a `v*` tag builds the Windows executable and installer for the GitHub Release.
 
 ---
 
